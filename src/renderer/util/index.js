@@ -1,3 +1,7 @@
+import { getUniqueId } from 'common/utils'
+
+export { getUniqueId }
+
 export const delay = time => {
   let timerId
   let rejectFn
@@ -18,9 +22,6 @@ export const delay = time => {
   }
   return p
 }
-
-const ID_PREFEX = 'mt-'
-let id = 0
 
 export const serialize = function (params) {
   return Object.keys(params).map(key => `${key}=${encodeURI(params[key])}`).join('&')
@@ -118,10 +119,6 @@ export const animatedScrollTo = function (element, to, duration, callback) {
   requestAnimationFrame(animateScroll)
 }
 
-export const getUniqueId = () => {
-  return `${ID_PREFEX}${id++}`
-}
-
 export const hasKeys = obj => Object.keys(obj).length > 0
 
 /**
@@ -154,6 +151,4 @@ export const deepClone = obj => {
   return JSON.parse(JSON.stringify(obj))
 }
 
-export const isOsx = process.platform === 'darwin'
-export const isWindows = process.platform === 'win32'
-export const isLinux = process.platform === 'linux'
+export { isOsx, isWindows, isLinux } from 'common/platform'

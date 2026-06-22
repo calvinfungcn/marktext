@@ -1,6 +1,6 @@
-export const isOsx = process.platform === 'darwin'
-export const isWindows = process.platform === 'win32'
-export const isLinux = process.platform === 'linux'
+import { isOsx, isWindows, isLinux } from 'common/platform'
+
+export { isOsx, isWindows, isLinux }
 
 export const editorWinOptions = Object.freeze({
   minWidth: 550,
