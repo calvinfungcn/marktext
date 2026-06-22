@@ -127,7 +127,8 @@ class DataCenter extends EventEmitter {
       try {
         return await keytar.setPassword(serviceName, key, value)
       } catch (err) {
-        log.error('Keytar error:', err)
+        log.error(`Failed to save secure key "${key}" via keytar:`, err)
+        throw err
       }
     } else {
       return this.store.set(key, value)

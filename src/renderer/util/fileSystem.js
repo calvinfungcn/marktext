@@ -144,7 +144,8 @@ export const uploadImage = async (pathname, image, preferences) => {
       .then(result => {
         re(result.data.content.download_url)
       })
-      .catch(_ => {
+      .catch(err => {
+        console.error('GitHub image upload failed:', err)
         rj('Upload failed, the image will be copied to the image folder')
       })
   }

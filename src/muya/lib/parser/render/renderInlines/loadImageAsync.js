@@ -74,7 +74,8 @@ export default function loadImageAsync (imageInfo, attrs, className, imageClass)
           domsrc
         })
       })
-      .catch(() => {
+      .catch(err => {
+        console.warn('Failed to load image:', src, err)
         const imageText = document.querySelector(`#${id}`)
         if (imageText) {
           operateClassName(imageText, 'remove', CLASS_OR_ID.AG_IMAGE_LOADING)

@@ -270,8 +270,11 @@ class ImageSelector extends BaseFloat {
             })
           }
         } catch (error) {
-          // TODO: Notify user about an error.
-          console.error('Unexpected error on image action:', error)
+          console.error('Failed to process selected image:', error)
+          this.muya.eventCenter.dispatch('warning', {
+            title: 'Image selection error',
+            message: error.message || 'Failed to process selected image.'
+          })
         }
       } else {
         this.hide()
