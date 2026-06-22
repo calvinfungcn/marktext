@@ -4,6 +4,7 @@ import log from 'electron-log'
 import chokidar from 'chokidar'
 import { exists } from 'common/filesystem'
 import { hasMarkdownExtension } from 'common/filesystem/paths'
+import { createDirectoryNode } from 'common/filesystem/treeNode'
 import { getUniqueId } from '../utils'
 import { loadMarkdownFile } from '../filesystem/markdown'
 import { isLinux, isOsx } from '../config'
@@ -105,16 +106,10 @@ const change = async (win, pathname, type, endOfLine, autoGuessEncoding, trimTra
 const addDir = (win, pathname, type) => {
   if (type === 'file') return
 
-  const directory = {
+  const directory = createDirectoryNode({
     pathname,
-    name: path.basename(pathname),
-    isCollapsed: true,
-    isDirectory: true,
-    isFile: false,
-    isMarkdown: false,
-    folders: [],
-    files: []
-  }
+    name: path.basename(pathname)
+  })
 
   win.webContents.send('mt::update-object-tree', {
     type: 'addDir',

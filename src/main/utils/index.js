@@ -1,11 +1,6 @@
 import { app } from 'electron'
 
-const ID_PREFIX = 'mt-'
-let id = 0
-
-export const getUniqueId = () => {
-  return `${ID_PREFIX}${id++}`
-}
+export { getUniqueId } from 'common/utils'
 
 // TODO: Remove this function and load the recommend title from the editor (renderer) when
 // requesting the document to save/export.

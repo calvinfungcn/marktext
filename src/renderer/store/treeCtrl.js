@@ -1,5 +1,5 @@
 import path from 'path'
-import { getUniqueId } from '../util'
+import { createDirectoryNode, createFileNode } from 'common/filesystem/treeNode'
 import { PATH_SEPARATOR } from '../config'
 
 /**
@@ -34,17 +34,10 @@ export const addFile = (tree, file) => {
   for (const directoryName of subDirectories) {
     let childFolder = currentSubFolders.find(f => f.name === directoryName)
     if (!childFolder) {
-      childFolder = {
-        id: getUniqueId(),
+      childFolder = createDirectoryNode({
         pathname: `${currentPath}${PATH_SEPARATOR}${directoryName}`,
-        name: directoryName,
-        isCollapsed: true,
-        isDirectory: true,
-        isFile: false,
-        isMarkdown: false,
-        folders: [],
-        files: []
-      }
+        name: directoryName
+      })
       currentSubFolders.push(childFolder)
     }
 
@@ -55,16 +48,14 @@ export const addFile = (tree, file) => {
 
   // Add file to related directory
   if (!currentFolder.files.find(f => f.name === name)) {
-    // Remove file content from object.
-    const fileCopy = {
-      id: getUniqueId(),
+    const fileCopy = createFileNode({
+      pathname: file.pathname,
+      name: file.name,
       birthTime: file.birthTime,
       isDirectory: file.isDirectory,
       isFile: file.isFile,
-      isMarkdown: file.isMarkdown,
-      name: file.name,
-      pathname: file.pathname
-    }
+      isMarkdown: file.isMarkdown
+    })
 
     const idx = currentFolder.files.findIndex(f => {
       return f.name.localeCompare(name) > 0
@@ -91,17 +82,10 @@ export const addDirectory = (tree, dir) => {
   for (const directoryName of subDirectories) {
     let childFolder = currentSubFolders.find(f => f.name === directoryName)
     if (!childFolder) {
-      childFolder = {
-        id: getUniqueId(),
+      childFolder = createDirectoryNode({
         pathname: `${currentPath}${PATH_SEPARATOR}${directoryName}`,
-        name: directoryName,
-        isCollapsed: true,
-        isDirectory: true,
-        isFile: false,
-        isMarkdown: false,
-        folders: [],
-        files: []
-      }
+        name: directoryName
+      })
       currentSubFolders.push(childFolder)
     }
 

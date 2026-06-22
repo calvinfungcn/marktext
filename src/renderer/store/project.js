@@ -1,6 +1,7 @@
 import path from 'path'
 import { ipcRenderer, shell } from 'electron'
 import { addFile, unlinkFile, addDirectory, unlinkDirectory } from './treeCtrl'
+import { createDirectoryNode } from 'common/filesystem/treeNode'
 import bus from '../bus'
 import { create, paste, rename } from '../util/fileSystem'
 import { PATH_SEPARATOR } from '../config'
@@ -28,17 +29,10 @@ const mutations = {
       name = pathname
     }
 
-    state.projectTree = {
-      // Root full path
+    state.projectTree = createDirectoryNode({
       pathname: path.normalize(pathname),
-      // Root directory name
-      name,
-      isDirectory: true,
-      isFile: false,
-      isMarkdown: false,
-      folders: [],
-      files: []
-    }
+      name
+    })
   },
   SET_NEWFILENAME (state, name) {
     state.newFileNameCache = name
