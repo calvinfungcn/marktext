@@ -665,7 +665,9 @@ export default {
   },
   methods: {
     photoCreatorClick: (url) => {
-      shell.openExternal(url)
+      if (url && /^https?:\/\//i.test(url)) {
+        shell.openExternal(url)
+      }
     },
 
     jumpClick (linkInfo) {

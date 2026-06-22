@@ -1,4 +1,5 @@
 import { getImageInfo } from 'muya/lib/utils'
+import { sanitize, EXPORT_DOMPURIFY_CONFIG } from '../util/dompurify'
 
 class MarkdownPrint {
   /**
@@ -12,7 +13,7 @@ class MarkdownPrint {
     const printContainer = document.createElement('article')
     printContainer.classList.add('print-container')
     this.container = printContainer
-    printContainer.innerHTML = html
+    printContainer.innerHTML = sanitize(html, EXPORT_DOMPURIFY_CONFIG)
 
     // Fix images when rendering for static files like PDF (GH#678).
     if (renderStatic) {

@@ -12,7 +12,9 @@ export const editorWinOptions = Object.freeze({
     // enable it always and set the HTML spelling attribute to false.
     spellcheck: true,
     nodeIntegration: true,
-    webSecurity: false
+    // Required for loading local file:// images in the editor.
+    webSecurity: false,
+    allowRunningInsecureContent: false
   },
   useContentSize: true,
   show: true,
@@ -31,7 +33,9 @@ export const preferencesWinOptions = Object.freeze({
     // Always true to access native spellchecker.
     spellcheck: true,
     nodeIntegration: true,
-    webSecurity: false
+    // Required for loading local file:// images in the editor.
+    webSecurity: false,
+    allowRunningInsecureContent: false
   },
   fullscreenable: false,
   fullscreen: false,
