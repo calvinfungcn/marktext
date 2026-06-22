@@ -166,7 +166,9 @@ export default {
     },
 
     open (link) {
-      shell.openExternal(link)
+      if (link && /^https?:\/\//i.test(link)) {
+        shell.openExternal(link)
+      }
     },
 
     save (type) {

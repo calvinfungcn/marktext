@@ -23,7 +23,7 @@ export default {
   },
   methods: {
     openUrl (link) {
-      if (link) {
+      if (link && /^https?:\/\//i.test(link)) {
         shell.openExternal(link)
       }
     }

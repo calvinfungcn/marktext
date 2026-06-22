@@ -49,7 +49,7 @@ export default {
   },
   methods: {
     handleMoreClick () {
-      if (typeof this.more === 'string') {
+      if (typeof this.more === 'string' && /^https?:\/\//i.test(this.more)) {
         shell.openExternal(this.more)
       }
     },
