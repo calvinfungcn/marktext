@@ -81,7 +81,7 @@ class Keybindings {
       fs.writeFileSync(configPath, '{\n\n\n}\n', 'utf-8')
     }
     shell.openPath(configPath)
-      .catch(err => console.error(err))
+      .catch(err => log.error('Failed to open keybindings config file:', err))
   }
 
   getDefaultKeybindings () {
@@ -135,7 +135,8 @@ class Keybindings {
       const userKeybindingJson = JSON.stringify(Object.fromEntries(userKeybindings), null, 2)
       await fsPromises.writeFile(configPath, userKeybindingJson, 'utf8')
       return true
-    } catch (_) {
+    } catch (err) {
+      log.error('Failed to save user keybindings:', err)
       return false
     }
   }
@@ -229,7 +230,8 @@ class Keybindings {
         return null
       }
       return obj
-    } catch (_) {
+    } catch (err) {
+      log.error('Failed to load user keybindings from disk:', err)
       return null
     }
   }

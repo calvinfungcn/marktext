@@ -199,6 +199,15 @@ const openPandocFile = async (windowId, pathname) => {
     ipcMain.emit('app-open-markdown-by-id', windowId, data)
   } catch (err) {
     log.error('Error while converting file:', err)
+
+    const win = BrowserWindow.fromId(windowId)
+    if (win) {
+      win.webContents.send('mt::show-notification', {
+        title: 'Import failure',
+        type: 'error',
+        message: err.message || `Failed to convert "${path.basename(pathname)}" via Pandoc.`
+      })
+    }
   }
 }
 
@@ -230,6 +239,11 @@ ipcMain.on('mt::save-and-close-tabs', async (e, unsavedFiles) => {
       })
       .catch(err => {
         log.error('Error while save all:', err)
+        win.webContents.send('mt::show-notification', {
+          title: 'Save failure',
+          type: 'error',
+          message: err.message || 'An unexpected error occurred while saving files.'
+        })
       })
   } else {
     const tabIds = unsavedFiles.map(f => f.id)
@@ -350,6 +364,11 @@ ipcMain.on('mt::rename', async (e, { id, pathname, newPathname }) => {
     fs.rename(pathname, newPathname, err => {
       if (err) {
         log.error(`mt::rename: Cannot rename "${pathname}" to "${newPathname}".\n${err.stack}`)
+        win.webContents.send('mt::show-notification', {
+          title: 'Rename failure',
+          type: 'error',
+          message: err.message || `Failed to rename "${path.basename(pathname)}".`
+        })
         return
       }
 
@@ -391,7 +410,12 @@ ipcMain.on('mt::response-file-move-to', async (e, { id, pathname }) => {
   if (filePath && !canceled) {
     fs.rename(pathname, filePath, err => {
       if (err) {
-        log.error(`mt::rename: Cannot rename "${pathname}" to "${filePath}".\n${err.stack}`)
+        log.error(`mt::response-file-move-to: Cannot move "${pathname}" to "${filePath}".\n${err.stack}`)
+        win.webContents.send('mt::show-notification', {
+          title: 'Move failure',
+          type: 'error',
+          message: err.message || `Failed to move "${path.basename(pathname)}".`
+        })
         return
       }
 

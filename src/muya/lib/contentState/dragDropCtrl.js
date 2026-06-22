@@ -174,8 +174,11 @@ const dragDropCtrl = ContentState => {
             })
           }
         } catch (error) {
-          // TODO: Notify user about an error.
-          console.error('Unexpected error on image action:', error)
+          console.error('Failed to process dropped image:', error)
+          this.muya.eventCenter.dispatch('warning', {
+            title: 'Image drop error',
+            message: error.message || 'Failed to process dropped image.'
+          })
         }
       }
       this.muya.eventCenter.dispatch('stateChange')

@@ -145,8 +145,11 @@ const pasteCtrl = ContentState => {
       try {
         newSrc = await this.muya.options.imageAction(imagePath, id)
       } catch (error) {
-        // TODO: Notify user about an error.
-        console.error('Unexpected error on image action:', error)
+        console.error('Failed to process pasted image:', error)
+        this.muya.eventCenter.dispatch('warning', {
+          title: 'Image paste error',
+          message: error.message || 'Failed to process pasted image.'
+        })
         return null
       }
 
@@ -212,8 +215,11 @@ const pasteCtrl = ContentState => {
       try {
         newSrc = await this.muya.options.imageAction(file, id)
       } catch (error) {
-        // TODO: Notify user about an error.
-        console.error('Unexpected error on image action:', error)
+        console.error('Failed to process pasted image file:', error)
+        this.muya.eventCenter.dispatch('warning', {
+          title: 'Image paste error',
+          message: error.message || 'Failed to process pasted image file.'
+        })
         return null
       }
 

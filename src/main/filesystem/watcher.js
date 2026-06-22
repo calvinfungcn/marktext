@@ -50,6 +50,7 @@ const add = async (win, pathname, type, endOfLine, autoGuessEncoding, trimTraili
         })
         return
       }
+      log.error(`Watcher failed to load markdown file "${pathname}":`, err)
     }
     win.webContents.send(EVENT_NAME[type], {
       type: 'add',
@@ -90,6 +91,7 @@ const change = async (win, pathname, type, endOfLine, autoGuessEncoding, trimTra
         change: file
       })
     } catch (err) {
+      log.error(`Watcher failed to reload markdown file "${pathname}":`, err)
       // Only notify user about opened files.
       if (type === 'file') {
         win.webContents.send('mt::show-notification', {
@@ -361,7 +363,7 @@ class Watcher {
                 return true
               }
             } catch (error) {
-              console.error('Failed to "stat" file to determine modification time:', error)
+              log.error('Failed to "stat" file to determine modification time:', error)
             }
           }
         }

@@ -110,6 +110,7 @@ class ExportHtml {
           await render(diagramContainer, JSON.parse(rawCode), options)
         }
       } catch (err) {
+        console.error(`Failed to render ${functionType} diagram:`, err)
         diagramContainer.innerHTML = '< Invalid Diagram >'
       }
     }

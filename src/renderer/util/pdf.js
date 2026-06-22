@@ -68,8 +68,8 @@ export const getCssForOptions = options => {
         try {
           const themeCSS = fs.readFileSync(themePath, 'utf8')
           output += themeCSS
-        } catch (_) {
-          // No-op
+        } catch (err) {
+          console.error(`Failed to read export theme "${theme}":`, err)
         }
       }
     }

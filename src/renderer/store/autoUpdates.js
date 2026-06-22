@@ -43,7 +43,8 @@ const actions = {
           const needUpdate = true
           ipcRenderer.send('mt::NEED_UPDATE', { needUpdate })
         })
-        .catch(() => {
+        .catch(err => {
+          console.warn('User dismissed update notification:', err)
           const needUpdate = false
           ipcRenderer.send('mt::NEED_UPDATE', { needUpdate })
         })

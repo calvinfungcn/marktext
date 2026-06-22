@@ -435,7 +435,12 @@ class App {
         const screenshotFileName = await this.getScreenshotFileName()
         exec('screencapture -i -c', async (err) => {
           if (err) {
-            log.error(err)
+            log.error('Screen capture command failed:', err)
+            win.webContents.send('mt::show-notification', {
+              title: 'Screenshot failure',
+              type: 'error',
+              message: err.message || 'Failed to capture screenshot.'
+            })
             return
           }
           try {
@@ -444,7 +449,12 @@ class App {
             const bufferImage = image.toPNG()
             await fsPromises.writeFile(screenshotFileName, bufferImage)
           } catch (err) {
-            log.error(err)
+            log.error('Failed to save screenshot image:', err)
+            win.webContents.send('mt::show-notification', {
+              title: 'Screenshot failure',
+              type: 'error',
+              message: err.message || 'Failed to save screenshot image.'
+            })
           }
           win.webContents.send('mt::screenshot-captured')
         })
